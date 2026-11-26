@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merged Orders Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">¥</div>
+        <div>
+          <p class="eyebrow">Live SQLite dashboard</p>
+          <h1>Merged Orders</h1>
+        </div>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite" data-state="connecting">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Connecting…</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="overview" aria-label="Overview">
+        <article class="stat-card">
+          <span class="stat-label">Orders</span>
+          <strong class="stat-value" id="order-count">—</strong>
+          <span class="stat-note">merged_orders</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Regions</span>
+          <strong class="stat-value" id="region-count">—</strong>
+          <span class="stat-note">region_summary</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Total in CNY</span>
+          <strong class="stat-value" id="total-cny">—</strong>
+          <span class="stat-note">all orders</span>
+        </article>
+      </section>
+
+      <div class="error-banner" id="error-banner" role="alert" hidden></div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Merged orders</h2>
+            <p>Orders joined with customer data and converted to CNY.</p>
+          </div>
+          <span class="panel-meta" id="orders-meta">Loading…</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Order ID</th>
+                <th scope="col">Customer ID</th>
+                <th scope="col">Customer</th>
+                <th scope="col">Region</th>
+                <th scope="col" class="numeric">Amount</th>
+                <th scope="col">Currency</th>
+                <th scope="col" class="numeric">Amount (CNY)</th>
+              </tr>
+            </thead>
+            <tbody id="orders-body">
+              <tr class="placeholder"><td colspan="7">Loading orders…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Summary by region</h2>
+            <p>Average <code>amount_cny</code> per region.</p>
+          </div>
+          <span class="panel-meta" id="summary-meta">Loading…</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Region</th>
+                <th scope="col">Average amount (CNY)</th>
+              </tr>
+            </thead>
+            <tbody id="summary-body">
+              <tr class="placeholder"><td colspan="2">Loading summary…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Auto-refresh every 2 seconds</span>
+      <span id="last-sync">Last synced: —</span>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
